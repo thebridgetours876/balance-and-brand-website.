@@ -11,7 +11,7 @@ function Privacy() {
   return (
     <>
       <PageIntro eyebrow="Legal" title="Privacy policy" />
-      <article className="container-edit max-w-3xl space-y-6 leading-relaxed">
+      <article className="container-edit mt-14 max-w-3xl space-y-6 leading-relaxed md:mt-20">
         <p className="border-l-2 border-gold bg-card p-4 text-sm">Draft template — to be reviewed by a Jamaican attorney for compliance with the Data Protection Act, 2020 before launch.</p>
         <h2 className="text-3xl">What we collect</h2>
         <p>When you submit an enquiry or consultation request we collect the details you provide: name, email, phone, business name, service of interest, preferred date and time, and your message. We also store a one-way hashed technical identifier derived from your connection to prevent spam and abuse.</p>

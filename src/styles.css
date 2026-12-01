@@ -98,6 +98,9 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--gold);
   --shadow-soft: 0 20px 50px -30px color-mix(in oklab, var(--ink) 35%, transparent);
+  --shadow-lift: 0 30px 60px -28px color-mix(in oklab, var(--ink) 45%, transparent);
+  /* Metallic range sampled from the supplied logo — for display type on dark surfaces. */
+  --gold-foil: linear-gradient(100deg, #f7e6a8 0%, #e2b955 38%, #b8832f 62%, #f2dc93 100%);
 }
 
 @layer base {
@@ -157,15 +160,21 @@
   box-shadow: var(--shadow-soft);
 }
 
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
 @utility field {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--color-input);
   background: var(--color-card);
   border-radius: var(--radius);
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 0.95rem;
   font-size: 1rem;
-  &:focus { outline: 2px solid var(--color-ring); outline-offset: 0; }
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:hover { border-color: color-mix(in oklab, var(--color-gold) 55%, var(--color-input)); }
+  &:focus { outline: 2px solid var(--color-ring); outline-offset: 0; border-color: var(--color-gold); }
   &[aria-invalid="true"] { border-color: var(--color-destructive); }
 }
 
@@ -182,3 +191,75 @@
 .site-footer {
   --gold: var(--gold-soft);
 }
+
+/*
+ * Contrast surfaces. Re-pointing the tokens lets every existing utility
+ * (text-muted-foreground, border-border, buttons, eyebrow) adapt inside them.
+ */
+.surface-dark,
+.surface-burgundy {
+  --foreground: var(--ivory);
+  --card-foreground: var(--ivory);
+  --muted-foreground: color-mix(in oklab, var(--ivory) 70%, transparent);
+  --border: color-mix(in oklab, var(--ivory) 16%, transparent);
+  --gold: var(--gold-soft);
+  --ring: var(--gold-soft);
+  --primary: var(--gold-soft);
+  --primary-foreground: var(--ink);
+  color: var(--ivory);
+}
+.surface-dark { --card: #2a221f; background-color: var(--ink); }
+.surface-burgundy { --card: #561a2d; background-color: var(--burgundy); }
+
+/* Gold-foil display type — dark surfaces only (fails contrast on ivory). */
+@utility text-foil {
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft sunlit glow behind page intros, echoing the hero photography. */
+@utility glow-warm {
+  background-image:
+    radial-gradient(60rem 28rem at 85% -10%, color-mix(in oklab, var(--gold-soft) 45%, transparent), transparent 70%),
+    radial-gradient(40rem 22rem at -10% 110%, color-mix(in oklab, var(--gold-soft) 22%, transparent), transparent 70%);
+}
+
+/* Offset gold hairline frame for editorial photography. */
+@utility frame-gold {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(14px, 14px);
+    border: 1px solid var(--color-gold);
+    z-index: -1;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    &::before { transform: translate(22px, 22px); }
+  }
+}
+
+/* Animated gold underline for text links and nav. */
+@utility link-underline {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+  &:hover, &[data-status="active"], &[aria-current="page"] { background-size: 100% 1px; }
+}
+
+@utility hero-zoom {
+  animation: hero-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.06); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+

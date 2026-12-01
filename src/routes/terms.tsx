@@ -11,7 +11,7 @@ function Terms() {
   return (
     <>
       <PageIntro eyebrow="Legal" title="Terms of use" />
-      <article className="container-edit max-w-3xl space-y-6 leading-relaxed">
+      <article className="container-edit mt-14 max-w-3xl space-y-6 leading-relaxed md:mt-20">
         <p className="border-l-2 border-gold bg-card p-4 text-sm">Draft template — to be reviewed by a Jamaican attorney before launch.</p>
         <h2 className="text-3xl">Information only</h2>
         <p>Content on this website is general information and not professional advice. Engagements are governed by a separate written agreement.</p>

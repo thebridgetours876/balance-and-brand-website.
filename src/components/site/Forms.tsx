@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, Phone, Users, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitBooking, submitInquiry } from "@/lib/leads.functions";
 import { BOOKING_TIMES, bookingSchema, inquirySchema } from "@/lib/validation";
@@ -44,8 +44,8 @@ function Consent({ error }: { error?: string | undefined }) {
 
 function Success({ title, body, onReset }: { title: string; body: string; onReset: () => void }) {
   return (
-    <div role="status" className="border border-border bg-card p-10 text-center">
-      <CheckCircle2 className="mx-auto size-10 text-gold" />
+    <div role="status" className="fade-up border border-gold/60 bg-card p-10 text-center shadow-soft md:p-14">
+      <CheckCircle2 className="mx-auto size-12 text-gold" strokeWidth={1.25} />
       <h2 className="mt-4 text-3xl">{title}</h2>
       <p className="mt-3 text-muted-foreground">{body}</p>
       <Button variant="editorial" className="mt-6" onClick={onReset}>Send another</Button>
@@ -115,11 +115,17 @@ export function InquiryForm({ defaultService }: { defaultService?: string }) {
       </Field>
       <Consent error={errors.consent} />
       {formError && <p role="alert" className="border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">{formError}</p>}
-      <Button type="submit" size="lg" disabled={state === "sending"} className="justify-self-start">
+      <Button type="submit" size="lg" disabled={state === "sending"} className="w-full shadow-soft sm:w-auto sm:justify-self-start">
         {state === "sending" && <Loader2 className="animate-spin" />} Send enquiry
       </Button>
     </form>
   );
+}
+
+/** "13:00" → "1:00 pm" for display; the submitted value stays in 24-hour form. */
+function formatTime(t: string) {
+  const [h = 0, m = 0] = t.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
 }
 
 function minDate() {
@@ -178,22 +184,26 @@ export function BookingForm() {
         <Field id="b-time" label="Preferred time (Jamaica time)" required error={errors.preferredTime}>
           <select id="b-time" name="preferredTime" className="field" defaultValue="" aria-invalid={!!errors.preferredTime}>
             <option value="" disabled>Select a time</option>
-            {BOOKING_TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
+            {BOOKING_TIMES.map((t) => <option key={t} value={t}>{formatTime(t)}</option>)}
           </select>
         </Field>
       </div>
       <fieldset>
         <legend className="mb-2 text-sm font-medium">Meeting format</legend>
-        <div className="flex flex-wrap gap-4 text-sm">
-          {[["virtual", "Video call"], ["phone", "Phone"], ["in_person", "In person"]].map(([v, l]) => (
-            <label key={v} className="flex items-center gap-2"><input type="radio" name="meetingFormat" value={v} defaultChecked={v === "virtual"} className="accent-[var(--color-ink)]" />{l}</label>
+        <div className="grid grid-cols-3 gap-2 text-sm sm:gap-3">
+          {([["virtual", "Video call", Video], ["phone", "Phone", Phone], ["in_person", "In person", Users]] as const).map(([v, l, Icon]) => (
+            <label key={v} className="relative flex cursor-pointer flex-col items-center gap-2 border border-input bg-card px-2 py-4 text-center transition-colors hover:border-gold has-[:checked]:border-burgundy has-[:checked]:bg-burgundy has-[:checked]:text-ivory has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
+              <input type="radio" name="meetingFormat" value={v} defaultChecked={v === "virtual"} className="sr-only" />
+              <Icon className="size-5" aria-hidden />
+              {l}
+            </label>
           ))}
         </div>
       </fieldset>
       <Field id="b-notes" label="Anything we should know?" error={errors.notes}><textarea id="b-notes" name="notes" rows={4} className="field" maxLength={2000} /></Field>
       <Consent error={errors.consent} />
       {formError && <p role="alert" className="border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">{formError}</p>}
-      <Button type="submit" size="lg" disabled={state === "sending"} className="justify-self-start">
+      <Button type="submit" size="lg" disabled={state === "sending"} className="w-full shadow-soft sm:w-auto sm:justify-self-start">
         {state === "sending" && <Loader2 className="animate-spin" />} Request consultation
       </Button>
       <p className="text-xs text-muted-foreground">This is a request, not a confirmed appointment. We’ll confirm availability with you directly.</p>

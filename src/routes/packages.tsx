@@ -17,12 +17,12 @@ function Packages() {
       <PageIntro eyebrow="Packages & pricing" title="Clear starting points, tailored engagements.">
         All prices in Jamaican dollars (JMD). Every engagement is confirmed in a written proposal.
       </PageIntro>
-      <section className="container-edit">
+      <section className="container-edit mt-14 md:mt-20">
         {anyIllustrative && (
-          <p role="note" className="mb-8 border-l-2 border-gold bg-card p-4 text-sm">Prices marked <strong>illustrative — subject to confirmation</strong> are indicative only and are not an offer. Final fees are agreed in writing.</p>
+          <p role="note" className="mb-12 border-l-2 border-gold bg-card p-4 text-sm md:mb-16">Prices marked <strong>illustrative — subject to confirmation</strong> are indicative only and are not an offer. Final fees are agreed in writing.</p>
         )}
-        <div className="grid gap-6 md:grid-cols-3">{packages.map((p) => <PackageCard key={p.id} pkg={p} />)}</div>
-        <p className="mt-8 text-xs text-muted-foreground">Advertising spend, third-party fees, licensed professional services and applicable taxes (including GCT where registered) are not included unless stated.</p>
+        <div className="grid items-stretch gap-6 md:grid-cols-3 md:gap-5">{packages.map((p) => <PackageCard key={p.id} pkg={p} />)}</div>
+        <p className="mt-12 text-xs text-muted-foreground">Advertising spend, third-party fees, licensed professional services and applicable taxes (including GCT where registered) are not included unless stated.</p>
       </section>
       <CtaBand />
     </>
