@@ -6,6 +6,7 @@ import { useContent } from "@/lib/queries";
 import { whatsappLink } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import balanceBrandLogo from "@/assets/balance-brand-logo.webp";
+import balanceBrandEmblem from "@/assets/balance-brand-emblem.webp";
 
 const NAV = [
   { to: "/about", label: "About" },
@@ -17,8 +18,8 @@ const NAV = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Balance & Brand home">
-      <img src={balanceBrandLogo} alt="" width={480} height={474} className="h-14 w-auto object-contain" />
+    <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Balance & Brand home">
+      <img src={balanceBrandEmblem} alt="" width={256} height={256} className="size-11 object-contain drop-shadow-[0_2px_6px_rgba(140,92,32,0.25)] lg:size-12" />
       <span aria-hidden="true" className="font-display text-xl leading-none tracking-tight lg:text-2xl">
         Balance <span className="text-gold italic">&amp;</span> Brand
       </span>

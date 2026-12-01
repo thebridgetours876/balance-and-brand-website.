@@ -9,8 +9,11 @@ logo, website palette, and local setup template added for this handoff.
 - `src/styles.css` is the source of truth for colors and typography.
 - `src/components/site/SiteChrome.tsx` renders shared header, navigation, footer
   and WhatsApp actions.
-- `src/assets/balance-brand-logo.webp` is the optimized version of the supplied
-  transparent logo used in the site header. Full-size logo files are in `brand/`.
+- `src/assets/balance-brand-emblem.webp` is the round emblem cropped (unaltered)
+  from the supplied transparent logo, used in the site header where the full
+  lockup's tagline is too small to read. `src/assets/balance-brand-logo.webp`
+  is the full lockup, used in the footer and CTA band. Full-size logo files,
+  including `brand/balance-brand-emblem.png`, are in `brand/`.
 - `src/routes/` includes public pages, booking, contact, authentication and
   the staff dashboard. `drizzle/migrations/` contains the versioned schema.
 - Keep the editable site settings and JMD packages. Follow the WhatsApp
